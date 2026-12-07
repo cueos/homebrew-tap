@@ -8,8 +8,9 @@ cue onboard
 ```
 
 The command is `cue`. This formula currently supports Apple Silicon Macs and
-includes Node.js 24 as a dependency. It packages the published Cue CLI beta
-release with a pinned archive and SHA-256 checksum.
+includes Node.js 24 as a dependency. It packages the latest published Cue CLI
+beta release: each beta release updates the formula's archive and SHA-256
+checksum.
 
 ## Updates
 
@@ -17,6 +18,8 @@ release with a pinned archive and SHA-256 checksum.
 brew update
 brew upgrade cueos/tap/cue-cli
 ```
+
+If your Cues are running, move them to the new version with `cue -m restart`.
 
 Use Homebrew for updates: `cue update` points back to the Homebrew upgrade
 command.

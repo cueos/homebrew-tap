@@ -14,14 +14,16 @@ class CueCli < Formula
     libexec.install Dir["*"]
 
     # Cue CLI's own updater would install a second copy under ~/.cue that this
-    # command never runs. Send `cue update` to Homebrew instead.
+    # command never runs. Send `cue update` to Homebrew instead. Run the stable
+    # opt path, so a manager started from it, and its login service, still
+    # find Cue CLI after an upgrade removes this version's folder.
     (bin/"cue").write <<~SH
       #!/bin/bash
       if [ "$1" = "update" ]; then
         printf '%s\n' 'Update this installation with: brew upgrade cueos/tap/cue-cli' >&2
         exit 1
       fi
-      PATH="#{formula_opt_bin("node@24")}:$PATH" exec "#{libexec}/bin/cue.js" "$@"
+      PATH="#{formula_opt_bin("node@24")}:$PATH" exec "#{opt_libexec}/bin/cue.js" "$@"
     SH
     chmod 0755, bin/"cue"
   end
@@ -30,6 +32,7 @@ class CueCli < Formula
     <<~EOS
       Start with: cue onboard
       Update with: brew upgrade cueos/tap/cue-cli
+      If your Cues are running, move them to the new version: cue -m restart
 
       This formula packages the Cue CLI beta release for Apple Silicon Macs.
     EOS
