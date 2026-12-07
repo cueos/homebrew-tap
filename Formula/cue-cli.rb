@@ -32,7 +32,8 @@ class CueCli < Formula
     <<~EOS
       Start with: cue onboard
       Update with: brew upgrade cueos/tap/cue-cli
-      If your Cues are running, move them to the new version: cue -m restart
+      If your Cues are running, move them to the new version:
+        cue -m restart --daemon --wait
 
       This formula packages the Cue CLI beta release for Apple Silicon Macs.
     EOS

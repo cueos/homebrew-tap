@@ -19,7 +19,11 @@ brew update
 brew upgrade cueos/tap/cue-cli
 ```
 
-If your Cues are running, move them to the new version with `cue -m restart`.
+If your Cues are running, move them to the new version:
+
+```sh
+cue -m restart --daemon --wait
+```
 
 Use Homebrew for updates: `cue update` points back to the Homebrew upgrade
 command.
