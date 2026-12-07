@@ -1,8 +1,8 @@
 class CueCli < Formula
   desc "Terminal product for Cue OS"
   homepage "https://cueos.ai"
-  url "https://cueosai.sfo3.digitaloceanspaces.com/cue-cli/beta/2026.10.6-7.tgz"
-  sha256 "b4e373d333592ec3563c8fc6294c2fb863cd1b9c659a0a05d15f90a9ecee77dd"
+  url "https://cueosai.sfo3.digitaloceanspaces.com/cue-cli/beta/2026.12.7.tgz"
+  sha256 "a51ea0667ee9223627b1edaa6945dd1ae47e1b071ee7b834c064be42991dd274"
 
   depends_on arch: :arm64
   depends_on :macos
@@ -12,15 +12,18 @@ class CueCli < Formula
 
   def install
     libexec.install Dir["*"]
-    (bin/"cue").write_env_script libexec/"bin/cue.js", PATH: "#{formula_opt_bin("node@24")}:$PATH"
 
-    # Use Cue's bundled-installer hook to keep self-update from creating an
-    # unrelated npm installation outside Homebrew.
-    (libexec/"install.sh").write <<~SH
-      #!/bin/sh
-      printf '%s\n' 'Update this installation with: brew upgrade cueos/tap/cue-cli' >&2
-      exit 1
+    # Cue CLI's own updater would install a second copy under ~/.cue that this
+    # command never runs. Send `cue update` to Homebrew instead.
+    (bin/"cue").write <<~SH
+      #!/bin/bash
+      if [ "$1" = "update" ]; then
+        printf '%s\n' 'Update this installation with: brew upgrade cueos/tap/cue-cli' >&2
+        exit 1
+      fi
+      PATH="#{formula_opt_bin("node@24")}:$PATH" exec "#{libexec}/bin/cue.js" "$@"
     SH
+    chmod 0755, bin/"cue"
   end
 
   def caveats

@@ -18,8 +18,8 @@ brew update
 brew upgrade cueos/tap/cue-cli
 ```
 
-Use Homebrew for updates. The in-app `/update` command currently checks npm;
-the terminal `cue update` command points back to the Homebrew upgrade command.
+Use Homebrew for updates: `cue update` points back to the Homebrew upgrade
+command.
 
 ## Existing installations
 
