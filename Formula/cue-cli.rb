@@ -1,8 +1,8 @@
 class CueCli < Formula
   desc "Terminal product for Cue OS"
   homepage "https://cueos.ai"
-  url "https://cueosai.sfo3.digitaloceanspaces.com/cue-cli/beta/2026.12.7-6.tgz"
-  sha256 "8496c6450b153b27809633a84c37ced2f4d99a14887e0e7d0854d39c3fed49fd"
+  url "https://cueosai.sfo3.digitaloceanspaces.com/cue-cli/beta/2026.12.8.tgz"
+  sha256 "a70b8a1dfe9895c6aab2f2880a8d3df5b56756a39a194e09053bb48b29468514"
 
   depends_on arch: :arm64
   depends_on :macos
